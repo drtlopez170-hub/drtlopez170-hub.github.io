@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bongal’s</title>
+
+  <!-- 🟡 Logo en la pestaña (favicon) -->
+  <link rel="icon" type="image/png" href="c:\3 menus\logo t.png" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --dorado #ffd700;
+      --texto: #2e2e2e;
+      --radius: 20px;
+      --sombra: 0 6px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: var(--texto);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 15px 60px;
+      position: relative;
+      overflow-x: hidden;
+      overflow-y: auto;
+
+      /* 🌲 Fondo amaderado elegante */
+      background-image:
+        linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)),
+        url('https://www.toptal.com/designers/subtlepatterns/uploads/wood_pattern.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: repeat;
+    }
+
+    /* 🍴 Fondo animado con iconos cayendo */
+    .comidas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .icono {
+      position: absolute;
+      width: 36px;
+      height: 36px;
+      background-size: cover;
+      opacity: 0.85;
+      animation: caer 10s linear infinite;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateX(0vw) translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      25% {
+        transform: translateX(10vw) translateY(25vh) rotate(120deg);
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateX(-8vw) translateY(50vh) rotate(240deg);
+        opacity: 0.8;
+      }
+      75% {
+        transform: translateX(12vw) translateY(75vh) rotate(320deg);
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateX(0vw) translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 2.3rem;
+      margin-top: 25px;
+      color: #f7e9c4;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+      z-index: 2;
+    }
+
+    .menu-lista {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin-top: 40px;
+      z-index: 2;
+    }
+
+    .menu-boton {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: rgba(255,255,255,0.92);
+      border-radius: var(--radius);
+      box-shadow: var(--sombra);
+      text-decoration: none;
+      color: inherit;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .menu-boton:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    }
+
+    .menu-boton img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .menu-info {
+      padding: 18px 14px 22px;
+    }
+
+    .menu-info h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      margin: 10px 0 6px;
+      font-weight: 600;
+      color: #5b3a13;
+    }
+
+    .menu-info p {
+      font-size: 1rem;
+      color: #4e4e4e;
+      margin: 6px 0 14px;
+    }
+
+    .boton-pdf {
+      background: linear-gradient(90deg, #c59b55, #9a7a3e);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 10px rgba(197, 155, 85, 0.4);
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+
+    .boton-pdf:hover {
+      background: linear-gradient(90deg, #9a7a3e, #c59b55);
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: auto;
+      font-size: 0.9rem;
+      color: #e3d4b5;
+      padding-top: 40px;
+      z-index: 2;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    @media (max-width: 380px) {
+      h1 { font-size: 1.7rem; }
+      .menu-info h2 { font-size: 1.3rem; }
+      .boton-pdf { font-size: 0.9rem; padding: 10px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🍩 CAPA DE ICONOS CAYENDO -->
+  <div class="comidas" id="comidas"></div>
+
+  <h1>Menú Bongal’s Restaurante</h1>
+
+  <div class="menu-lista">
+    <a href="c:\3 menus\desayuno2.pdf" target="_blank" class="menu-boton">
+      <img src="c:\3 menus\ilustarcion.png" alt="Menú de Desayuno">
+      <div class="menu-info">
+        <h2>🥐 Desayuno</h2>
+        <p>Empieza tu mañana con frescura y energía.</p>
+        <div class="boton-pdf">Ver Menú PDF</div>
+      </div>
+    </a>
+
+    <a href="c:\3 menus\almuerzo2.pdf" target="_blank" class="menu-boton">
+      <img src="c:\3 menus\almuerzo.png" alt="Menú de Almuerzo">
+      <div class="menu-info">
+        <h2>🍗 Almuerzo</h2>
+        <p>Sabores intensos con el toque especial de la casa.</p>
+        <div class="boton-pdf">Ver Menú PDF</div>
+      </div>
+    </a>
+
+    <a href="menu_cena.pdf" target="_blank" class="menu-boton">
+      <img src="c:\3 menus\cena.png" alt="Menú de Cena">
+      <div class="menu-info">
+        <h2>🍷 Cena</h2>
+        <p>Un cierre perfecto para tu día con elegancia y sabor.</p>
+        <div class="boton-pdf">Ver Menú PDF</div>
+      </div>
+    </a>
+  </div>
+
+  <footer>© 2025 Bongal’s Restaurante — Todos los derechos reservados</footer>
+
+  <!-- 🍴 SCRIPT DE ICONOS CAYENDO -->
+  <script>
+    const comidasContainer = document.getElementById("comidas");
+    const comidasImgs = [
+      "https://cdn-icons-png.flaticon.com/512/1404/1404945.png", // pizza
+      "https://cdn-icons-png.flaticon.com/512/1046/1046784.png", // café
+      "https://cdn-icons-png.flaticon.com/512/3075/3075977.png", // croissant
+      
+    ];
+
+    for (let i = 0; i < 25; i++) {
+      const icono = document.createElement("div");
+      icono.classList.add("icono");
+      icono.style.left = Math.random() * 100 + "vw";
+      icono.style.animationDuration = 8 + Math.random() * 10 + "s";
+      icono.style.animationDelay = Math.random() * 5 + "s";
+      icono.style.backgroundImage = `url('${comidasImgs[Math.floor(Math.random() * comidasImgs.length)]}')`;
+      icono.style.transform = `scale(${0.5 + Math.random()})`;
+      comidasContainer.appendChild(icono);
+    }
+  </script>
+
+</body>
+</html>
